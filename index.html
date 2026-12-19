@@ -1,0 +1,509 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#edf4f1">
+  <title>Halima Mansuri | Developer Profile</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('profile-theme') === 'dark' ? 'dark' : 'light';
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf4f1;
+      --glow: #cce8dc;
+      --surface: #fffefa;
+      --text: #172d30;
+      --muted: #4e6465;
+      --line: #d9e6df;
+      --accent: #086d60;
+      --soft: #e7f5ec;
+      --primary: #087562;
+      --primary-text: #fff;
+      --shadow: 0 26px 75px #214c3d20, 0 3px 12px #214c3d0a;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101b24;
+      --glow: #183b39;
+      --surface: #192830;
+      --text: #eef7f2;
+      --muted: #b4c8c4;
+      --line: #34484b;
+      --accent: #8ee3bd;
+      --soft: #233d39;
+      --primary: #8ee3bd;
+      --primary-text: #102c24;
+      --shadow: 0 26px 75px #0005, 0 3px 12px #0002;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 56px);
+      background: radial-gradient(ellipse at 12% 10%, var(--glow), transparent 48%),
+                  radial-gradient(ellipse at 90% 90%, var(--glow), transparent 42%), var(--page);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      transition: background-color .3s, color .3s;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .profile {
+      width: min(100%, 1040px);
+      display: grid;
+      grid-template-columns: minmax(240px, 32%) minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      grid-template-areas: "portrait details" "clock details";
+      gap: 0 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background-color .3s, border-color .3s;
+    }
+    .portrait {
+      grid-area: portrait;
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      border: 1px solid #ffffff60;
+      border-bottom: 0;
+      border-radius: 48% 48% 0 0 / 28% 28% 0 0;
+      background: linear-gradient(145deg, #0b645e, #66b88b);
+    }
+    .portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 27%;
+    }
+    .clock {
+      grid-area: clock;
+      position: relative;
+      overflow: hidden;
+      padding: 20px 22px 22px;
+      border-radius: 0 0 23px 23px;
+      color: #f2fff7;
+      background: linear-gradient(125deg, #103c40, #14564b);
+    }
+    .clock::after {
+      content: '';
+      position: absolute;
+      right: -55px;
+      bottom: -105px;
+      width: 170px;
+      height: 170px;
+      border: 1px solid #9ee6ba40;
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px #9ee6ba0d, 0 0 0 40px #9ee6ba0a;
+      pointer-events: none;
+    }
+    .clock-top, .location, .live, .header-bar, .availability, .actions, .socials, .bottom-row {
+      display: flex;
+      align-items: center;
+    }
+    .clock-top { justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .location { gap: 6px; font-size: 13px; font-weight: 600; }
+    .location .icon { width: 16px; height: 16px; color: #a2e9bf; }
+    .live { gap: 6px; color: #b5edca; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; }
+    .live-dot, .availability-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a0f4bc;
+      flex: none;
+    }
+    .live-dot { animation: pulse 2.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 5px #a0f4bc24; } }
+    .clock-time {
+      display: block;
+      margin-top: 9px;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      font-size: clamp(27px, 3.1vw, 39px);
+      font-weight: 600;
+      letter-spacing: -.065em;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .clock-date { display: block; margin-top: 4px; color: #c4e3d4; font-size: 13px; }
+    .details {
+      grid-area: details;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      background: var(--surface);
+      transition: background-color .3s, border-color .3s;
+    }
+    .header-bar {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 86px;
+      padding: 18px clamp(18px, 3vw, 34px);
+      background: linear-gradient(115deg, #09545a 0%, #087767 58%, #38976b 100%);
+    }
+    .header-bar::before, .header-bar::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      right: 8%;
+      top: -115px;
+      width: 220px;
+      height: 220px;
+      border: 1px solid #ffffff40;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .header-bar::after { width: 280px; height: 280px; top: -145px; right: 3%; }
+    .availability {
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 12px;
+      border: 1px solid #ffffff65;
+      border-radius: 999px;
+      background: #103e3c60;
+      color: #f3fff5;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border: 1px solid #ffffff70;
+      border-radius: 50%;
+      background: #123e405c;
+      color: white;
+      transition: background-color .2s, transform .2s;
+    }
+    .theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+    [data-theme="dark"] .theme-toggle .sun { display: block; }
+    .content { padding: clamp(22px, 3.2vw, 38px); }
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 4.5vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+    .role {
+      margin: 8px 0 18px;
+      min-height: 1.6em;
+      color: var(--accent);
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 650;
+      line-height: 1.6;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 3px;
+      vertical-align: -.12em;
+      background: currentColor;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .intro { margin: 0; max-width: 48ch; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .skills { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .skill-list li {
+      padding: 7px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 650;
+      transition: transform .2s, background-color .3s;
+    }
+    .actions { flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .action-group { display: inline-flex; align-items: stretch; }
+    .action, .copy-button, .social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform .2s, background-color .2s, border-color .2s;
+    }
+    .action { padding: 10px 16px; border-radius: 13px; font-size: 15px; font-weight: 650; }
+    .primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .action-group .action { border-radius: 13px 0 0 13px; }
+    .copy-button { width: 44px; padding: 0; border-left: 0; border-radius: 0 13px 13px 0; color: var(--accent); }
+    .bottom-row { justify-content: flex-end; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .socials { gap: 9px; }
+    .social { width: 42px; min-height: 42px; border-radius: 50%; color: var(--accent); }
+    .social .icon { width: 19px; height: 19px; }
+    [data-tooltip] { position: relative; }
+    [data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      z-index: 5;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: #163d37;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .15s;
+    }
+    [data-tooltip]:hover::after, [data-tooltip]:focus-visible::after { opacity: 1; }
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 8px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #163d37;
+      color: white;
+      font-size: 14px;
+      box-shadow: 0 5px 20px #0003;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .notification.visible { opacity: 1; transform: translate(-50%, 0); }
+    @media (hover: hover) {
+      .action:hover, .copy-button:hover, .social:hover, .theme-toggle:hover, .skill-list li:hover { transform: translateY(-2px); }
+      .social:hover, .copy-button:hover { background: var(--soft); }
+    }
+    @media (max-width: 760px) {
+      .profile {
+        max-width: 540px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas: "portrait" "details" "clock";
+        gap: 12px;
+        padding: 12px;
+        border-radius: 26px;
+      }
+      .portrait { min-height: 0; height: clamp(230px, 62vw, 340px); border: 1px solid #ffffff60; border-radius: 46% 46% 20px 20px / 35% 35% 20px 20px; }
+      .portrait img { object-position: center 26%; }
+      .clock { border-radius: 20px; }
+      .clock-time { font-size: 34px; }
+      .header-bar { min-height: 70px; }
+      .content { padding: 22px; }
+      .bottom-row { justify-content: flex-start; }
+    }
+    @media (max-width: 380px) {
+      body { padding: 10px; }
+      .profile { padding: 9px; }
+      .content { padding: 18px 14px; }
+      .header-bar { padding: 12px; }
+      .availability { font-size: 11px; padding: 6px 8px; }
+      .action { padding: 9px 11px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path d="M5 9v11M5 4v.5M10 20V9m0 4a4.5 4.5 0 0 1 9 0v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.8-1.6 6.8-7.2a5.6 5.6 0 0 0-1.5-3.9 5.2 5.2 0 0 0-.2-3.8S17 1 15 3a13 13 0 0 0-7 0C6 1 4 1.4 4 1.4a5.2 5.2 0 0 0-.2 3.8 5.6 5.6 0 0 0-1.5 3.9c0 5.6 3.5 6.8 6.8 7.2A3.5 3.5 0 0 0 8 19v3" transform="translate(1 1) scale(.9)"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+  <main class="profile" aria-labelledby="profile-name">
+    <div class="portrait">
+      <img src="./profile-img.jpg" alt="Portrait of Halima Mansuri">
+    </div>
+    <section class="details" aria-labelledby="profile-name">
+      <div class="header-bar">
+        <span class="availability"><span class="availability-dot" aria-hidden="true"></span>Available for opportunities</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+          <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+      </div>
+      <div class="content">
+        <h1 id="profile-name">Halima Mansuri</h1>
+        <p class="role"><span class="sr-only">Full Stack Developer, Software Developer and Python Developer</span><span id="typed-role" aria-hidden="true">Full Stack Developer</span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="intro">Building functional web applications and prototypes with clean, maintainable code and user-focused solutions.</p>
+        <section class="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <ul class="skill-list"><li>Python</li><li>React.js</li><li>MySQL</li></ul>
+        </section>
+        <div class="actions">
+          <a class="action primary" href="./HALIMA_MANSURI_SOFTWARE_ENGINEER_RESUME_31-10-2026.pdf" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download CV
+          </a>
+          <div class="action-group">
+            <a class="action" href="mailto:mansurihalima3@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Contact Me</a>
+            <button class="copy-button" id="copy-email" type="button" aria-label="Copy email address" data-tooltip="Copy email">
+              <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="bottom-row">
+          <nav class="socials" aria-label="Professional profiles">
+            <a class="social" href="https://www.linkedin.com/in/halima-mansuri-817445242/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+            <a class="social" href="https://github.com/Halima-mansuri" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+            <a class="social" href="https://halima-mansuri.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" data-tooltip="Portfolio"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <section class="clock" aria-label="Local time in Ahmedabad">
+      <div class="clock-top">
+        <span class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ahmedabad, India</span>
+        <span class="live"><span class="live-dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <time id="local-time"><span class="clock-time" id="clock-time"></span><span class="clock-date" id="clock-date"></span></time>
+    </section>
+  </main>
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    function syncTheme() {
+      toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    }
+    syncTheme();
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      syncTheme();
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
+    });
+
+    const roleElement = document.getElementById('typed-role');
+    const roles = ['Full Stack Developer', 'Software Developer', 'Python Developer'];
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let roleIndex = 0;
+      let length = roles[0].length;
+      let deleting = true;
+      function typeRole() {
+        const word = roles[roleIndex];
+        length += deleting ? -1 : 1;
+        roleElement.textContent = word.slice(0, length);
+        let delay = deleting ? 45 : 85;
+        if (deleting && length === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          delay = 180;
+        } else if (!deleting && length === roles[roleIndex].length) {
+          deleting = true;
+          delay = 1800;
+        }
+        setTimeout(typeRole, delay);
+      }
+      setTimeout(typeRole, 1800);
+    }
+
+    const clock = document.getElementById('local-time');
+    const clockTime = document.getElementById('clock-time');
+    const clockDate = document.getElementById('clock-date');
+    const dateFormatter = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+    const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    });
+    function updateClock() {
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clockTime.textContent = timeFormatter.format(now);
+      clockDate.textContent = dateFormatter.format(now) + ' · IST';
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const email = 'mansurihalima3@gmail.com';
+    const notification = document.getElementById('notification');
+    let noticeTimer;
+    function notify(message) {
+      clearTimeout(noticeTimer);
+      notification.textContent = message;
+      notification.classList.add('visible');
+      noticeTimer = setTimeout(() => {
+        notification.classList.remove('visible');
+        notification.textContent = '';
+      }, 2500);
+    }
+    function fallbackCopy() {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try { return document.execCommand('copy'); }
+      finally {
+        field.remove();
+        document.getElementById('copy-email').focus();
+      }
+    }
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        try { copied = fallbackCopy(); } catch {}
+      }
+      notify(copied ? 'Email copied!' : 'Could not copy email.');
+    });
+  </script>
+</body>
+</html>
